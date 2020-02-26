@@ -1,1 +1,1 @@
-WordCamp Prague 2020 - @anjadeubzer & @fabiankaegy
+WordCamp Prague 2020 - [@anjadeubzer](https://twitter.com/anjadeubzer) & [@fabiankaegy](https://twitter.com/fabiankaegy)
