@@ -1,5 +1,6 @@
 As our next step after registering our static block successfully, is to make it a little more dynamic. We want the text inside the `h1` to be editable. Therefore we need to get familiar with the concept of `attributes` in WordPress. If you ever heard of state in react, this is basically that. The attributes are the place where the data lives and how it is shared between the `edit` and `save` methods.  
 
+## registering our attributes 
 First things first we need to register the attributes. We can do that by adding a property called `attributes` to our block options:
 
 ```js
@@ -104,6 +105,8 @@ save: (props) => {
 // as a replacement we need to call it className
 ```
 
+## using RichText
+
 Now that we got access to the `setAttributes()` function we need to use it somehow. One way you can make the content of html elements editable inside Gutenberg, is by using the `RichText` component. This Component is a part of the `@wordpress/block-editor` package and can be imported like this:
 ```js
 import { RichText } from '@wordpress/block-editor';
@@ -141,7 +144,7 @@ save: ( props ) => {
 ```
 
 
-Finished Step 2:
+## Finished Step 2:
 
 ```js 
 
