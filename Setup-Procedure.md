@@ -13,18 +13,19 @@
 from [https://www.npmjs.com/package/@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts)
 ```json
 "scripts": {
-    "build": "wp-scripts build",
-    "check-engines": "wp-scripts check-engines",
-    "check-licenses": "wp-scripts check-licenses",
-    "format:js": "wp-scripts format-js",
-    "lint:css": "wp-scripts lint-style",
-    "lint:js": "wp-scripts lint-js",
-    "lint:md:docs": "wp-scripts lint-md-docs",
-    "lint:md:js": "wp-scripts lint-md-js",
-    "lint:pkg-json": "wp-scripts lint-pkg-json",
-    "packages-update": "wp-scripts packages-update",
-    "start": "wp-scripts start",
-    "test:
+	"build": "wp-scripts build",
+	"check-engines": "wp-scripts check-engines",
+	"check-licenses": "wp-scripts check-licenses",
+	"format:js": "wp-scripts format-js",
+	"lint:css": "wp-scripts lint-style",
+	"lint:js": "wp-scripts lint-js",
+	"lint:md:docs": "wp-scripts lint-md-docs",
+	"lint:md:js": "wp-scripts lint-md-js",
+	"lint:pkg-json": "wp-scripts lint-pkg-json",
+	"packages-update": "wp-scripts packages-update",
+	"start": "wp-scripts start",
+	"test:e2e": "wp-scripts test-e2e",
+	"test:unit": "wp-scripts test-unit-js"
 },
 ```
 
