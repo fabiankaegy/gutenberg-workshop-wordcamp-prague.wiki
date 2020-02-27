@@ -62,6 +62,132 @@ save: ( props ) => {
 ```
 
 ## Image
+Theere are several ways of getting images into a block. One of our favorites, that is also being used in blocks like the `core/image` is using the `<MediaPlaceholder>` component. This Component also it part of the `@wordpress/block-editor` package. 
+
+It privides us with a Placeholder UI with buttons to upload a new image or to open the media picker. 
+
+To use it we just need to pass some props to the compnent: 
+
+```js
+<MediaPlaceholder 
+    allowedTypes={ [ 'image' ] }
+    multiple={ false }
+    labels={ { title: "Card Image" } }
+    onSelect={ ( newImage ) => setAttributes( { image: newImage } ) }
+/>
+```
+
+To integrate that into our block we need to add `image` to our attributes and then we can put the `MediaPlaceholder` inside the `card-media` div inside the edit function.
+
+```js
+attributes: {
+    title: {
+        type: 'string'
+    },
+    image: {
+        type: 'object'
+    }
+}
+```
+
+```js
+edit: ( props ) => {
+    const { className, attributes: { title }, setAttributes } = props;
+
+    return ( 
+        <div className={ className } >
+            <div className="card-header" >
+                <RichText 
+                    value={ title }
+                    tagName="h3"
+                    placeholder="Card Title"
+                    onChange={ ( newTitle ) => { 
+                        setAttributes( { title: newTitle } ) 
+                    }
+                />
+            </div>
+            <div className="card-media">
+                <MediaPlaceholder 
+                    allowedTypes={ [ 'image' ] }
+                    multiple={ false }
+                    labels={ { title: "Card Image" } }
+                    onSelect={ ( newImage ) => setAttributes( { image: newImage } ) }
+                />
+            </div>
+            <div className="card-body">
+            </div>
+        </div>
+     );
+}, 
+```
+
+But with this we are not jet using the image. Only allowing the user to set one. In order for us to use it, we can access the image attribute we created. One thing to keep in mind though, is that the image may not jet be set when we need to access it. So we should also have a conditional in there. 
+
+There are two ways to write conditionals inline in jsx. `condition && output` for if statements and `condition ? output when true : output when false`.
+
+In our case it would make sense to display the placeholder only when there is no image set. 
+
+```js
+edit: ( props ) => {
+    const { className, attributes: { title, image }, setAttributes } = props;
+
+    return ( 
+        <div className={ className } >
+            <div className="card-header" >
+                <RichText 
+                    value={ title }
+                    tagName="h3"
+                    placeholder="Card Title"
+                    onChange={ ( newTitle ) => { 
+                        setAttributes( { title: newTitle } ) 
+                    }
+                />
+            </div>
+            <div className="card-media">
+                { image && image.url ? (
+                    <img src={ image.url } alt={ image.alt }>
+                ) : (
+                    <MediaPlaceholder 
+                        allowedTypes={ [ 'image' ] }
+                        multiple={ false }
+                        labels={ { title: "Card Image" } }
+                        onSelect={ ( newImage ) => setAttributes( { image: newImage } ) }
+                    />
+                ) }
+            </div>
+            <div className="card-body">
+            </div>
+        </div>
+     );
+}, 
+```
+
+we need to write the conditional like this becasue we first need to check wether `image` is defined, before we can check wether `image.url` is defined. Otherwise we would be getting an error. 
+
+Finally we can also add the `<img>` to our `save` function.
+```js
+save: ( props ) => {
+    const { className, attributes: { title } } = props;
+
+    return ( 
+        <div className={ className } >
+            <div className="card-header" >
+                <RichText.Content 
+                    value={ title }
+                    tagName="h3"
+                />
+            </div>
+            { image && image.url && (
+                <div className="card-media">
+                    <img src={ image.url } alt={ image.alt }>
+                </div>
+            ) }
+            <div className="card-body">
+            </div>
+        </div>
+    );
+}
+```
 
 ### Toolbar
 
