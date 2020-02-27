@@ -164,7 +164,7 @@ edit: ( props ) => {
 
 we need to write the conditional like this becasue we first need to check wether `image` is defined, before we can check wether `image.url` is defined. Otherwise we would be getting an error. 
 
-Finally we can also add the `<img>` to our `save` function.
+Finally we can also add the `<img>` to our `save` function. Here we can wrap the entire `card-media` div inside the conditional because we only want that to be output when an image is present.
 ```js
 save: ( props ) => {
     const { className, attributes: { title } } = props;
@@ -190,5 +190,26 @@ save: ( props ) => {
 ```
 
 ### Toolbar
+The problem we are facing now, is that there is no way for us to edit the image after we selected it. 
+
+Thats where areas like the toolbar are very handy to show settings like that.
+
+To use the Toolbar we will need a couple of components. 
+- `Toolbar` and `ToolbarButton` from `@wordpress/components`
+- `BlockControls` from `@wordpress/block-editor`
+
+The `Toolbar` and `BlockControls` are components that allow us to put components into different spots on the page. You can think of them as being Potals or Slots you can put stuff in. 
+
+I also like the comparrison with hooks in WordPress. 
+
+So when we add a `ToolbarButton` to inside the `BlockContols` `Toolbar` it will be rendered there.
+
+```js
+<BlockControls>
+    <Toolbar>
+        <ToolbarButton>
+    </ToolbarButton>
+</BlockControls>
+```
 
 ## Inner Blocks
