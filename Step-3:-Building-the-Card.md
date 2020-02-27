@@ -196,7 +196,8 @@ Thats where areas like the toolbar are very handy to show settings like that.
 
 To use the Toolbar we will need a couple of components. 
 - `Toolbar` and `ToolbarButton` from `@wordpress/components`
-- `BlockControls` from `@wordpress/block-editor`
+- `BlockControls` and `MediaUpload` from `@wordpress/block-editor`
+
 
 The `Toolbar` and `BlockControls` are components that allow us to put components into different spots on the page. You can think of them as being Potals or Slots you can put stuff in. 
 
@@ -207,8 +208,8 @@ So when we add a `ToolbarButton` to inside the `BlockContols` `Toolbar` it will 
 ```js
 <BlockControls>
     <Toolbar>
-        <ToolbarButton>
-    </ToolbarButton>
+        ...
+    </Toolbar>
 </BlockControls>
 ```
 
