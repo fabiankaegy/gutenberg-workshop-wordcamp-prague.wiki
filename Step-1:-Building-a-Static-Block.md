@@ -12,7 +12,7 @@ registerBlockType(
     'wordcampprague/card',                      // needs to be in the format namespace/blockname 
     {
         title: 'Card',                          
-        icon: 'format-status',                  // this is pulling from the WordPress Dashicons
+        icon: 'format-status',                  // you can either pass the name of a WordPress Dashicon as a string or an svg.
         category: 'common',                     // [ common | formatting | layout | widgets | embed ]
         edit: () => ( <h1>Hello Prague!</h1> ), // needs to return markup that will be run in the editor
         save: () => ( <h1>Hello Prague!</h1> ), // needs to return markup that will be saved in the database
