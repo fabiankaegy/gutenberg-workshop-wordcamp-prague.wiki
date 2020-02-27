@@ -5,7 +5,6 @@ The way we register Blocks for the new Editor, is by using a function WordPress 
 This function takes two arguments. The name of the block, and an object with the block options.
 
 ```js
-
 import { registerBlockTypes } from '@wordpress/scripts'
 
 registerBlockType(
