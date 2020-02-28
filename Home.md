@@ -6,11 +6,16 @@ Today we will build a custom block with you from scratch.
 
 We want to show you the steps while using tools created by the developers of the gutenberg editor. And we hope you will find out that gutenberg block development without any plugins is a straightforward and fun task :)
 
+***
+
 We will use:
-⁃ @wordpress/scripts ( [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) )
-⁃ WP Dev Docker Images ( [docker-images](https://github.com/WordPress/wpdev-docker-images) )
-⁃ create block ( [create-block](https://github.com/WordPress/gutenberg/tree/master/packages/create-block) )
-⁃ gutenberg module & component library ( [gutenberg-components](https://github.com/WordPress/gutenberg/tree/master/packages/block-editor/src/components/) )
+
+1. @wordpress/scripts ( [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) )
+2. WP Dev Docker Images ( [docker-images](https://github.com/WordPress/wpdev-docker-images) )
+3. create block ( [create-block](https://github.com/WordPress/gutenberg/tree/master/packages/create-block) )
+4. the gutenberg module & component library ( [gutenberg-components](https://github.com/WordPress/gutenberg/tree/master/packages/block-editor/src/components/) )
+
+***
 
 This workshop is aimed to gutenberg beginners but not solely (you might get some development tips even if you have developed gutenberg blocks before).
 
