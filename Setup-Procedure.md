@@ -1,4 +1,4 @@
-## requirements 
+## Requirements 
 - [node & npm installed](https://nodejs.org)
 - a code editor [(We like VSCode)](https://code.visualstudio.com)
 - a terminal
