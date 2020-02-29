@@ -31,7 +31,7 @@ edit: ( props ) => {
                     placeholder="Card Title"
                     onChange={ ( newTitle ) => { 
                         setAttributes( { title: newTitle } ) 
-                    }
+                    } }
                 />
             </div>
             <div className="card-media">
